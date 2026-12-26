@@ -71,7 +71,7 @@ export default function Home() {
               </div>
               {p.image && (
                 <figure>
-                  <Image src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt} sizes="(max-width: 820px) 94vw, 80vw" />
+                  <Image src={p.image.src} width={p.image.width} height={p.image.height} alt={p.image.alt} sizes="(max-width: 820px) 180vw, 80vw" />
                   <figcaption>{p.image.caption}</figcaption>
                 </figure>
               )}

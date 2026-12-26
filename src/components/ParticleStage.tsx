@@ -11,6 +11,13 @@ const SCENES: SceneId[] = ["name", "orbit", "gate", "house", "road", "person", "
 const SHAPE_FOR: Partial<Record<SceneId, ShapeName>> = {
   name: "position", house: "house", road: "road", person: "body", hand: "hand", photo: "photo", cap: "cap", hello: "hello",
 };
+// Same queries as globals.css: phones and tablets upright, phones on their side.
+const UPRIGHT = "(max-width: 820px) and (min-height: 501px), (max-width: 480px)";
+const SIDEWAYS = "(max-height: 500px) and (min-width: 481px) and (pointer: coarse)";
+/** Upright layout only. [screen width divided by this is the widest scale, height of the shape] */
+const FIT: Partial<Record<SceneId, [number, number]>> = {
+  name: [9.9, 4.6], gate: [6.4, 4.1], house: [5.4, 4.3], road: [6.8, 5], person: [5.9, 5], hand: [5.4, 4.8], photo: [4.9, 4.9], stack: [5.8, 4.8], cap: [6.4, 4.2], hello: [9.9, 3.4],
+};
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (a: number, b: number, v: number) => { const x = clamp((v - a) / (b - a)); return x * x * (3 - 2 * x); };
 
@@ -48,7 +55,7 @@ export function ParticleStage() {
       T.ColorManagement.enabled = false;
       renderer.outputColorSpace = T.LinearSRGBColorSpace;
 
-      const isSmall = () => innerWidth <= 820;
+      const isSmall = () => matchMedia(UPRIGHT).matches;
       const count = isSmall() ? 22000 : 56000;
       const ids = chapters.map((c) => SCENES.indexOf(c.dataset.scene as SceneId));
       const looks = chapters.map((c) => themes[c.dataset.theme as ThemeId]);
@@ -74,7 +81,8 @@ export function ParticleStage() {
       let sharp = 1.75, slow = 0;
       let tops: number[] = [], vh = innerHeight, dirty = true;
       const resize = () => {
-        vh = innerHeight;
+        // The stage keeps its height while a phone hides its address bar, so nothing jumps.
+        vh = host.current?.clientHeight || innerHeight;
         const dpr = Math.min(devicePixelRatio, sharp), small = isSmall();
         renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, vh, false);
         camera.aspect = innerWidth / vh; camera.updateProjectionMatrix();
@@ -82,15 +90,21 @@ export function ParticleStage() {
         const w = 5.675 * camera.aspect, s = w * 0.245, o = u.uOff.value;
         const set = (id: SceneId, x: number, y: number, z: number) => o[SCENES.indexOf(id)].set(x, y, z);
         if (small) {
-          set("name", 0, 0.55, w / 9.9); set("orbit", 0, 0, 0.6); set("gate", 0, 1.15, w / 6.4); set("house", 0, 1.15, w / 5.4);
-          set("road", 0, 1.1, w / 6.8); set("person", 0, 1.15, w / 5.9); set("hand", 0, 1.15, w / 5.4); set("photo", 0, 1.2, w / 4.9);
-          set("stack", 0, 1.2, w / 5.8); set("cap", 0, 1.35, w / 6.4); set("hello", 0, 0.6, w / 9.9);
+          // Fit each shape into the free space between the header and that chapter's text.
+          set("orbit", 0, 0, 0.6);
+          chapters.forEach((c, k) => {
+            const id = SCENES[ids[k]], fit = FIT[id], text = c.querySelector<HTMLElement>(".txt, .lead, .mail, h2");
+            if (!fit || !text) return;
+            const top = 76, bottom = Math.max(top + 90, text.offsetTop - 14), unit = 5.675 / vh;
+            set(id, 0, (vh / 2 - (top + bottom) / 2) * unit, Math.min(w / fit[0], ((bottom - top) * unit) / fit[1]));
+          });
         } else {
           const z = Math.min(1, w / 9.4);
           set("name", 0, 0.25, w / 10.9); set("orbit", 0, 0, 1); set("gate", s * 1.22, 0, 0.72 * z); set("house", -s, 0, 0.98 * z);
           set("road", s * 1.08, 0.1, 0.62 * z); set("person", -s * 1.05, 0.1, 0.92 * z); set("hand", s, 0, z); set("photo", -s, 0, 0.95 * z);
           set("stack", s * 1.15, 0, 0.82 * z); set("cap", s * 1.12, 0.3, 0.72 * z); set("hello", 0, 0.6, Math.min(0.98, w / 11));
         }
+        if (matchMedia(SIDEWAYS).matches) o.forEach((v, k) => { if (SCENES[k] !== "orbit") { v.z *= 0.8; v.y -= 0.35; } });
         tops = chapters.map((c) => c.getBoundingClientRect().top + scrollY);
         dirty = true;
       };

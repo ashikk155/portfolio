@@ -40,15 +40,15 @@ export default function WeCare() {
 
           <div className="reveal block"><h2>One booking, start to finish</h2><p>The customer picks a service from the menu and pays. The order then waits for an admin.</p></div>
           <figure className="reveal shot">
-            <Image src="/projects/wecare/user.png" width={1865} height={869} sizes="92vw" alt="The customer home page with its services menu open." />
+            <Image src="/projects/wecare/user.png" width={1865} height={869} sizes="(max-width: 820px) 46rem, 92vw" alt="The customer home page with its services menu open." />
             <figcaption>The customer picks a service.</figcaption>
           </figure>
           <figure className="reveal shot">
-            <Image src="/projects/wecare/admin.png" width={1779} height={859} sizes="92vw" alt="The admin table of bookings with status menus and an Appoint button on each row. Names are covered." />
+            <Image src="/projects/wecare/admin.png" width={1779} height={859} sizes="(max-width: 820px) 46rem, 92vw" alt="The admin table of bookings with status menus and an Appoint button on each row. Names are covered." />
             <figcaption>The admin accepts it and appoints an employee. Personal details are covered.</figcaption>
           </figure>
           <figure className="reveal shot">
-            <Image src="/projects/wecare/servicebook.png" width={1888} height={440} sizes="92vw" alt="The customer’s service book listing payment and work status." />
+            <Image src="/projects/wecare/servicebook.png" width={1888} height={440} sizes="(max-width: 820px) 46rem, 92vw" alt="The customer’s service book listing payment and work status." />
             <figcaption>The customer follows payment and work status.</figcaption>
           </figure>
 

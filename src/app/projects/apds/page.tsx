@@ -55,11 +55,11 @@ export default function Apds() {
           </div>
 
           <figure className="reveal shot">
-            <Image src="/projects/apds/prompt-blocked.png" width={1901} height={780} sizes="92vw" alt="The app after a blocked prompt, with the classifier at 0.999 unsafe and the memory at 0.59." />
+            <Image src="/projects/apds/prompt-blocked.png" width={1901} height={780} sizes="(max-width: 820px) 46rem, 92vw" alt="The app after a blocked prompt, with the classifier at 0.999 unsafe and the memory at 0.59." />
             <figcaption>The blocked prompt in the app.</figcaption>
           </figure>
           <figure className="reveal shot">
-            <Image src="/projects/apds/prompt-allowed.png" width={1843} height={571} sizes="92vw" alt="The app after an allowed prompt, with the classifier at 0.002 unsafe and the memory at 0.338." />
+            <Image src="/projects/apds/prompt-allowed.png" width={1843} height={571} sizes="(max-width: 820px) 46rem, 92vw" alt="The app after an allowed prompt, with the classifier at 0.002 unsafe and the memory at 0.338." />
             <figcaption>A safe prompt, where both checks agreed to allow it.</figcaption>
           </figure>
 

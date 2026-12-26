@@ -21,6 +21,7 @@ const ease = (a: number, b: number, v: number) => { const x = clamp((v - a) / (b
 export function ParticleStage() {
   const host = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
+  const glow = useRef<HTMLDivElement>(null);
   const control = useRef<(play: boolean) => void>(() => {});
   const audio = useRef<Sound | null>(null);
   const [sound, setSound] = useState(false);
@@ -103,9 +104,13 @@ export function ParticleStage() {
         for (let i = 1; i <= last; i++) p += clamp((y - tops[i] + vh) / vh);
         const i = Math.min(Math.floor(p), last), j = Math.min(i + 1, last), f = p - i, c = ease(0.4, 0.62, f);
         u.uA.value = ids[i]; u.uB.value = ids[j]; u.uF.value = f;
-        const mix = (k: "bg" | "fg" | "a" | "b", out: InstanceType<typeof T.Color>) => out.set(looks[i][k]).lerp(other.set(looks[j][k]), c);
+        const mix = (k: "bg" | "fg" | "a" | "b" | "glow", out: InstanceType<typeof T.Color>) => out.set(looks[i][k]).lerp(other.set(looks[j][k]), c);
         root.style.setProperty("--bg", `#${mix("bg", mixed).getHexString()}`);
         root.style.setProperty("--fg", `#${mix("fg", mixed).getHexString()}`);
+        // The glow sits behind whatever the particles are drawing.
+        root.style.setProperty("--glow", `#${mix("glow", mixed).getHexString()}`);
+        const spot = u.uOff.value[ids[i]], next = u.uOff.value[ids[j]], m = ease(0, 1, f);
+        if (glow.current) glow.current.style.transform = `translate(${(((spot.x + (next.x - spot.x) * m) / 5.675) * vh).toFixed(1)}px,${((-(spot.y + (next.y - spot.y) * m) / 5.675) * vh).toFixed(1)}px)`;
         mix("a", u.uCa.value); mix("b", u.uCb.value);
         // Behind long text on phones the cloud steps back.
         const flow = (k: number) => (isSmall() && chapters[k].classList.contains("flow") ? 1 - 0.92 * ease(0.02, 0.24, (y - tops[k]) / vh) : 1);
@@ -195,7 +200,7 @@ export function ParticleStage() {
         cancelAnimationFrame(frame); lenis?.destroy(); seen.disconnect(); layout.disconnect();
         removeEventListener("resize", resize); removeEventListener("scroll", scrolled); removeEventListener("pointermove", move); removeEventListener("click", press as EventListener);
         geometry.dispose(); material.dispose(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove();
-        root.classList.remove("gl", "motion"); root.style.removeProperty("--bg"); root.style.removeProperty("--fg");
+        root.classList.remove("gl", "motion"); root.style.removeProperty("--bg"); root.style.removeProperty("--fg"); root.style.removeProperty("--glow");
       };
     })();
 
@@ -204,7 +209,9 @@ export function ParticleStage() {
 
   return (
     <>
+      <div className="stage" aria-hidden="true"><div ref={glow} className="glow" /></div>
       <div ref={host} className="stage" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
       <div ref={cursor} className="cursor" aria-hidden="true"><b /></div>
       {playing !== null && (
         <div className="controls">

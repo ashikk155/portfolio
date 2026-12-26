@@ -4,22 +4,22 @@ export type SceneId =
   | "name" | "orbit" | "gate" | "house" | "road" | "person"
   | "hand" | "photo" | "stack" | "cap" | "hello";
 
-/** bg: page colour, fg: text, a: particles, b: accent particles. One family: deep tones, warm creams, coral accent. */
-export type Theme = { bg: string; fg: string; a: string; b: string };
+/** bg: page colour, fg: text, a: particles, b: accent particles, glow: light behind them. One family: deep tones, warm creams, coral accent. */
+export type Theme = { bg: string; fg: string; a: string; b: string; glow: string };
 
 export const themes = {
-  night: { bg: "#0A1440", fg: "#FFF1DC", a: "#FFE9C9", b: "#FF5A36" },
-  orbit: { bg: "#0A1440", fg: "#FFF1DC", a: "#8FA6FF", b: "#FF5A36" },
-  wine: { bg: "#3D0615", fg: "#FFE6DB", a: "#FFD0BC", b: "#FF3524" },
-  green: { bg: "#004A40", fg: "#E2FFF1", a: "#A9F5D2", b: "#FF8A5C" },
-  petrol: { bg: "#0B3445", fg: "#FFF1DC", a: "#8CC7D6", b: "#FFC04D" },
-  ivory: { bg: "#F7ECDD", fg: "#101A45", a: "#101A45", b: "#E03A1C" },
-  plum: { bg: "#35123F", fg: "#FFE9E2", a: "#F2A7B5", b: "#FFD08A" },
-  peach: { bg: "#F6D3BC", fg: "#3D0615", a: "#5A1024", b: "#E03A1C" },
-  cobalt: { bg: "#17378F", fg: "#FFF1DC", a: "#A9C0FF", b: "#FF8A66" },
-  cream: { bg: "#FFF1DC", fg: "#101A45", a: "#101A45", b: "#FF5A36" },
+  night: { bg: "#0A1440", fg: "#FFF1DC", a: "#FFE9C9", b: "#FF5A36", glow: "#2A3FA8" },
+  orbit: { bg: "#0A1440", fg: "#FFF1DC", a: "#8FA6FF", b: "#FF5A36", glow: "#2A3FA8" },
+  wine: { bg: "#3D0615", fg: "#FFE6DB", a: "#FFD0BC", b: "#FF3524", glow: "#8E1730" },
+  green: { bg: "#004A40", fg: "#E2FFF1", a: "#A9F5D2", b: "#FF8A5C", glow: "#0B7D66" },
+  petrol: { bg: "#0B3445", fg: "#FFF1DC", a: "#8CC7D6", b: "#FFC04D", glow: "#1C6C80" },
+  ivory: { bg: "#F7ECDD", fg: "#101A45", a: "#101A45", b: "#E03A1C", glow: "#FFCBAA" },
+  plum: { bg: "#35123F", fg: "#FFE9E2", a: "#F2A7B5", b: "#FFD08A", glow: "#83308C" },
+  peach: { bg: "#F6D3BC", fg: "#3D0615", a: "#5A1024", b: "#E03A1C", glow: "#FFA27C" },
+  cobalt: { bg: "#17378F", fg: "#FFF1DC", a: "#A9C0FF", b: "#FF8A66", glow: "#2F58D0" },
+  cream: { bg: "#FFF1DC", fg: "#101A45", a: "#101A45", b: "#FF5A36", glow: "#FFCB94" },
   // The last chapter returns to the colours of the first one.
-  end: { bg: "#0A1440", fg: "#FFF1DC", a: "#FF5A36", b: "#FFD9A8" },
+  end: { bg: "#0A1440", fg: "#FFF1DC", a: "#FF5A36", b: "#FFD9A8", glow: "#3B3AA6" },
 } satisfies Record<string, Theme>;
 export type ThemeId = keyof typeof themes;
 

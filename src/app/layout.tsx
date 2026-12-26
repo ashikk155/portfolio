@@ -1,46 +1,24 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Syne } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Mona_Sans } from "next/font/google";
+import { profile } from "@/content/site";
 import "./globals.css";
-import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { ChatWidget } from "@/components/ui/ChatWidget";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-});
-
+const description = `${profile.now} ${profile.line}`;
 export const metadata: Metadata = {
-  title: "Ashik Tomy - Portfolio | AI/ML & Cyber Security",
-  description: "A visually stunning AI & 3D Interactive Portfolio of Ashik Tomy.",
+  metadataBase: new URL(profile.url),
+  title: { default: `${profile.name}, software developer`, template: `%s | ${profile.name}` },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title: profile.name, description, url: profile.url, type: "website" },
 };
+export const viewport: Viewport = { themeColor: "#0A1440" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} h-full antialiased`}
-    >
-      <body className="min-h-screen flex flex-col bg-background text-foreground relative selection:bg-neon-purple/30 selection:text-neon-cyan">
-        <div className="bg-grain z-50"></div>
-        <SmoothScroll>
-          {children}
-          <ChatWidget />
-        </SmoothScroll>
-      </body>
+    <html lang="en">
+      <body className={mona.className}>{children}</body>
     </html>
   );
 }
